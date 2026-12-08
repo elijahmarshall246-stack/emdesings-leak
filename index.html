@@ -80,6 +80,11 @@
   .fix h3{font-size:24px;font-weight:400;color:var(--blue);margin:8px 0 10px}
   .fix p+p{margin-top:10px}
   .ctas{display:grid;gap:12px;margin-top:8px}
+  .booked{padding:24px;border-radius:22px;background:#DCEFE5;color:#1F4D3A}
+  .booked h3{margin:0 0 8px;font-size:22px;font-weight:400;color:var(--green)}
+  .booked p+p{margin-top:8px} .booked .sig{font-size:14px}
+  .booked[hidden],.ctas[hidden]{display:none}
+  .fine.alt{margin-top:18px;text-align:center} .fine.alt a{color:var(--blue)}
   footer{background:var(--blue);color:#fff;padding:22px 20px}
   footer .in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
   footer img{height:34px;width:auto;display:block}
@@ -171,11 +176,16 @@
       <p id="r-fix-why"></p>
       <p id="r-fix-how"></p>
     </div>
-    <div class="ctas">
-      <a class="btn" id="cta-email" href="#">Book a free 15-min call</a>
+    <div class="ctas" id="ctas">
+      <button class="btn" id="cta-call" type="button">Book my free 15-min call</button>
       <a class="btn blue" id="cta-ig" href="#" target="_blank" rel="noopener" hidden>DM me on Instagram</a>
-      <button class="btn ghost" id="retake" type="button">Retake the Leak Check</button>
     </div>
+    <div class="booked" id="booked" role="status" hidden>
+      <h3>You're booked in, <span id="booked-name"></span>!</h3>
+      <p>I'll reach out to <span id="booked-email"></span> within 24 hours to set up your free 15-minute call.</p>
+      <p class="sig">Elijah, EMDesigns</p>
+    </div>
+    <p class="fine alt">Prefer email? Write to <a href="mailto:studio@emdesignsbb.com">studio@emdesignsbb.com</a></p>
   </section>
 
 </main>
@@ -240,6 +250,7 @@ const TIERS = [
 const $ = (id) => document.getElementById(id);
 let answers = new Array(QUESTIONS.length).fill(null);
 let i = 0;
+let lead = null;
 
 function show(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
@@ -301,9 +312,6 @@ function renderResults(name, business, r) {
   $("r-fix-why").textContent = allSealed ? "You scored a perfect 10. You're ahead of most businesses." : w.why;
   $("r-fix-how").textContent = allSealed ? "Want to turn more of that attention into sales? Let's talk about what's next." : w.how;
 
-  const subject = `Leak Check results: ${business.trim()} scored ${r.score}/10`;
-  const body = `Hi Elijah,\n\nI just took the Customer Leak Check.\n\nBusiness: ${business.trim()}\nScore: ${r.score}/10 (${r.tier.name})\nBiggest leak: ${allSealed ? "None" : w.name}\n\nI'd like to book a free 15-minute call to talk about fixing it.\n\nThanks,\n${name.trim()}`;
-  $("cta-email").href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   if (CONFIG.instagram) { $("cta-ig").href = `https://ig.me/m/${CONFIG.instagram}`; $("cta-ig").hidden = false; }
 }
 
@@ -319,7 +327,6 @@ $("start").addEventListener("click", () => { i = 0; renderQ(); show("s-quiz"); }
 document.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => answer(Number(b.dataset.a))));
 $("back").addEventListener("click", () => { if (i > 0) { i--; renderQ(); } });
 $("back2").addEventListener("click", () => { i = QUESTIONS.length - 1; renderQ(); show("s-quiz"); });
-$("retake").addEventListener("click", () => { answers.fill(null); i = 0; renderQ(); show("s-quiz"); });
 document.addEventListener("keydown", (e) => {
   if (!$("s-quiz").classList.contains("active")) return;
   if (e.key === "y" || e.key === "Y") answer(1);
@@ -327,6 +334,16 @@ document.addEventListener("keydown", (e) => {
 });
 
 ["f-name","f-business","f-email"].forEach(id => $(id).addEventListener("input", () => { $(id).setAttribute("aria-invalid","false"); $("f-err").textContent = ""; }));
+
+$("cta-call").addEventListener("click", async () => {
+  if (!lead) return;
+  const btn = $("cta-call"); btn.disabled = true; btn.textContent = "Booking…";
+  await saveLead({ type: "call", ...lead });
+  $("booked-name").textContent = lead.name.split(/\s+/)[0];
+  $("booked-email").textContent = lead.email;
+  $("ctas").hidden = true; $("booked").hidden = false;
+  btn.disabled = false; btn.textContent = "Book my free 15-min call";
+});
 
 $("details").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -348,6 +365,8 @@ $("details").addEventListener("submit", async (e) => {
     answers: answers.map((a, n) => `Q${n + 1}: ${a ? "Yes" : "No"}`).join(", "),
     page: location.href
   });
+  lead = { name: name.value.trim(), business: biz.value.trim(), email: email.value.trim(), score: r.score, tier: r.tier.name, biggestLeak: r.score === 10 ? "None" : LEAKS[r.worst].name };
+  $("ctas").hidden = false; $("booked").hidden = true;
   renderResults(name.value, biz.value, r);
   btn.disabled = false; btn.textContent = "Show my results";
   show("s-results");
