@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Leak Check | EMDesigns</title>
+<meta name="description" content="10 yes/no questions, 2 minutes. Find out where your business is losing customers.">
+<meta property="og:title" content="Is your business leaking customers?">
+<meta property="og:description" content="Take the free 2-minute Customer Leak Check from EMDesigns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFFFF; --paper:#F7F4EC; --blue:#2C4C86; --blue-dark:#203A69;
+    --orange:#D1764F; --orange-dark:#B65F3B; --beige:#CFCBBC; --ink:#151515; --muted:#5B6275;
+    --green:#2F7D5B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Alexandria,system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--cream);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+  main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:28px 20px 48px}
+  h1,h2{font-weight:300;color:var(--blue);margin:0;letter-spacing:-.5px}
+  h1{font-size:clamp(34px,8vw,52px);line-height:1.08}
+  h2{font-size:clamp(26px,6vw,34px);line-height:1.2}
+  .accent{color:var(--orange);font-weight:800}
+  p{line-height:1.55;margin:0}
+  .lead{font-size:18px;color:var(--muted);margin-top:14px}
+  .screen{display:none;animation:in .35s ease}
+  .screen.active{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:inherit;font-size:18px;font-weight:400;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+  .btn:hover{background:var(--orange-dark)}
+  .btn:active{transform:scale(.98)}
+  .btn:focus-visible,.choice:focus-visible,.link:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .btn.blue{background:var(--blue)} .btn.blue:hover{background:var(--blue-dark)}
+  .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+  .btn.ghost:hover{background:var(--blue);color:#fff}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .bucket{display:block;width:min(300px,70%);height:auto;margin:22px auto 8px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0 28px;color:var(--muted);font-size:15px}
+  .meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:middle}
+  /* quiz */
+  .progress{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+  .bar{height:8px;background:#E0DBCD;border-radius:99px;overflow:hidden;margin-bottom:34px}
+  .bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .35s ease}
+  .chip{display:inline-block;font-size:13px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);background:#E2E6EE;padding:7px 12px;border-radius:99px;margin-bottom:18px}
+  .q{font-size:clamp(24px,5.6vw,32px);line-height:1.3;color:var(--ink);font-weight:300;margin:0 0 30px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .choice{min-height:72px;border-radius:18px;border:2px solid var(--beige);background:var(--paper);font:inherit;font-size:20px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+  .choice:hover{border-color:var(--blue)}
+  .choice:active{transform:scale(.98)}
+  .choice.picked{border-color:var(--blue);background:var(--blue);color:#fff}
+  .link{background:none;border:0;padding:8px 0;font:inherit;font-size:15px;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:22px}
+  .link[hidden]{display:none}
+  /* form */
+  form{display:grid;gap:18px;margin-top:26px}
+  label{display:grid;gap:7px;font-size:15px;font-weight:400;color:var(--blue)}
+  input{font:inherit;font-size:17px;font-weight:300;color:var(--ink);background:var(--paper);border:2px solid var(--beige);border-radius:14px;padding:15px 16px;min-height:54px}
+  input:focus{border-color:var(--blue)}
+  input[aria-invalid="true"]{border-color:#B3261E}
+  .err{color:#B3261E;font-size:14px;min-height:0}
+  .fine{font-size:13px;color:var(--muted);line-height:1.5}
+  /* results */
+  .score{display:flex;align-items:center;gap:22px;margin:24px 0 10px;padding:24px;border-radius:22px;background:var(--blue);color:#fff}
+  .score b{font-size:64px;font-weight:800;line-height:1}
+  .score b small{font-size:24px;font-weight:300;opacity:.8}
+  .score .tier{font-size:24px;font-weight:400;line-height:1.2}
+  .score .tier span{display:block;font-size:14px;font-weight:300;opacity:.85;margin-top:4px}
+  .leaks{display:grid;gap:10px;margin:22px 0}
+  .leak{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid #E2DDCF}
+  .leak .name{font-size:16px;font-weight:400}
+  .leak .status{font-size:13px;font-weight:400;padding:5px 10px;border-radius:99px;white-space:nowrap}
+  .s2{background:#DCEFE5;color:var(--green)} .s1{background:#F6E3D9;color:var(--orange-dark)} .s0{background:var(--orange);color:#fff}
+  .dots{grid-column:1/-1;display:flex;gap:6px}
+  .dots i{height:6px;flex:1;border-radius:99px;background:#E0DBCD}
+  .dots i.on{background:var(--blue)}
+  .fix{margin:26px 0;padding:24px;border-radius:22px;background:var(--paper);border:2px solid var(--orange)}
+  .fix .eyebrow{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange-dark);font-weight:400}
+  .fix h3{font-size:24px;font-weight:400;color:var(--blue);margin:8px 0 10px}
+  .fix p+p{margin-top:10px}
+  .ctas{display:grid;gap:12px;margin-top:8px}
+  footer{background:var(--blue);color:#fff;padding:22px 20px}
+  footer .in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+  footer img{height:34px;width:auto;display:block}
+  footer a{color:#fff;text-decoration:none} footer a:hover{text-decoration:underline}
+  @media (max-width:420px){.choices{grid-template-columns:1fr}.score{gap:16px;padding:20px}.score b{font-size:52px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- 1. INTRO -->
+  <section class="screen active" id="s-intro" aria-labelledby="t-intro">
+    <h1 id="t-intro">Is your business leaking <span class="accent">customers?</span></h1>
+    <p class="lead">Most businesses don't have a customer problem. They have a leak problem. Answer 10 quick yes/no questions and find out exactly where people are slipping away.</p>
+    <svg role="img" aria-label="A leaking bucket with customers dripping out of its holes" viewBox="0 0 640 620" class="bucket">
+    <path d="M120 150 C120 -10 520 -10 520 150" fill="none" stroke="#151515" stroke-width="16" stroke-linecap="round"></path>
+    <path d="M120 150 L172 468 A150 40 0 0 0 468 468 L520 150 Z" fill="#F7F4EC" stroke="#151515" stroke-width="22" stroke-linejoin="round"></path>
+    <path d="M136 250 Q320 292 504 250" fill="none" stroke="#151515" stroke-width="6" opacity="0.18"></path>
+    <path d="M152 370 Q320 408 488 370" fill="none" stroke="#151515" stroke-width="6" opacity="0.18"></path>
+    <path d="M168 200 L204 420" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.9"></path>
+    <ellipse cx="320" cy="150" rx="200" ry="46" fill="#D1764F" stroke="#151515" stroke-width="22"></ellipse>
+    <ellipse cx="290" cy="140" rx="90" ry="14" fill="#ffffff" opacity="0.25"></ellipse>
+    <ellipse cx="156" cy="330" rx="11" ry="15" fill="#151515"></ellipse>
+    <ellipse cx="490" cy="300" rx="11" ry="15" fill="#151515"></ellipse>
+    <ellipse cx="320" cy="506" rx="15" ry="9" fill="#151515"></ellipse>
+    <path d="M150 336 Q128 352 124 380" fill="none" stroke="#D1764F" stroke-width="8" stroke-linecap="round"></path>
+    <path d="M497 306 Q522 322 528 350" fill="none" stroke="#D1764F" stroke-width="8" stroke-linecap="round"></path>
+    <path d="M320 514 L320 536" stroke="#D1764F" stroke-width="8" stroke-linecap="round"></path>
+    <g transform="translate(118 430)"><path d="M0 -34 C0 -34 -24 -2 -24 12 a24 24 0 0 0 48 0 C24 -2 0 -34 0 -34 Z" fill="#D1764F"></path><circle cx="0" cy="4" r="6" fill="#F7F4EC"></circle><path d="M-10 24 a10 9 0 0 1 20 0 Z" fill="#F7F4EC"></path></g>
+    <g transform="translate(104 540) scale(0.8)"><path d="M0 -34 C0 -34 -24 -2 -24 12 a24 24 0 0 0 48 0 C24 -2 0 -34 0 -34 Z" fill="#D1764F"></path><circle cx="0" cy="4" r="6" fill="#F7F4EC"></circle><path d="M-10 24 a10 9 0 0 1 20 0 Z" fill="#F7F4EC"></path></g>
+    <g transform="translate(534 400)"><path d="M0 -34 C0 -34 -24 -2 -24 12 a24 24 0 0 0 48 0 C24 -2 0 -34 0 -34 Z" fill="#D1764F"></path><circle cx="0" cy="4" r="6" fill="#F7F4EC"></circle><path d="M-10 24 a10 9 0 0 1 20 0 Z" fill="#F7F4EC"></path></g>
+    <g transform="translate(552 510) scale(0.8)"><path d="M0 -34 C0 -34 -24 -2 -24 12 a24 24 0 0 0 48 0 C24 -2 0 -34 0 -34 Z" fill="#D1764F"></path><circle cx="0" cy="4" r="6" fill="#F7F4EC"></circle><path d="M-10 24 a10 9 0 0 1 20 0 Z" fill="#F7F4EC"></path></g>
+    <g transform="translate(320 580)"><path d="M0 -34 C0 -34 -24 -2 -24 12 a24 24 0 0 0 48 0 C24 -2 0 -34 0 -34 Z" fill="#D1764F"></path><circle cx="0" cy="4" r="6" fill="#F7F4EC"></circle><path d="M-10 24 a10 9 0 0 1 20 0 Z" fill="#F7F4EC"></path></g>
+  </svg>
+    <div class="meta"><span>10 questions</span><span>About 2 minutes</span><span>Free</span></div>
+    <button class="btn" id="start" type="button">Start the Leak Check
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <!-- 2. QUESTIONS -->
+  <section class="screen" id="s-quiz" aria-live="polite">
+    <div class="progress"><span id="qcount">Question 1 of 10</span><span id="qpct">0%</span></div>
+    <div class="bar" aria-hidden="true"><i id="qbar"></i></div>
+    <p class="q" id="qtext"></p>
+    <div class="choices">
+      <button class="choice" type="button" data-a="1">Yes</button>
+      <button class="choice" type="button" data-a="0">No</button>
+    </div>
+    <button class="link" id="back" type="button" hidden>&larr; Back</button>
+  </section>
+
+  <!-- 3. DETAILS -->
+  <section class="screen" id="s-details" aria-labelledby="t-details">
+    <div class="progress"><span>All done!</span><span>100%</span></div>
+    <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+    <h2 id="t-details">Your results are ready.</h2>
+    <p class="lead">Tell us who you are and we'll show your score, plus the leak to fix first.</p>
+    <form id="details" novalidate>
+      <label>Your name
+        <input id="f-name" name="name" autocomplete="name" required>
+      </label>
+      <label>Business name
+        <input id="f-business" name="business" autocomplete="organization" required>
+      </label>
+      <label>Email
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </label>
+      <p class="err" id="f-err" role="alert"></p>
+      <button class="btn" id="submit" type="submit">Show my results</button>
+      <p class="fine">We'll email you a copy of your results. EMDesigns may follow up about your score, and you can opt out at any time. We never share your details.</p>
+    </form>
+    <button class="link" id="back2" type="button">&larr; Change my answers</button>
+  </section>
+
+  <!-- 4. RESULTS -->
+  <section class="screen" id="s-results" aria-labelledby="t-results">
+    <h2 id="t-results"></h2>
+    <div class="score">
+      <b id="r-score">0<small>/10</small></b>
+      <div class="tier" id="r-tier"></div>
+    </div>
+    <p class="lead" id="r-summary"></p>
+    <div class="leaks" id="r-leaks"></div>
+    <div class="fix">
+      <div class="eyebrow">Fix this first</div>
+      <h3 id="r-fix-title"></h3>
+      <p id="r-fix-why"></p>
+      <p id="r-fix-how"></p>
+    </div>
+    <div class="ctas">
+      <a class="btn" id="cta-email" href="#">Book a free 15-min call</a>
+      <a class="btn blue" id="cta-ig" href="#" target="_blank" rel="noopener" hidden>DM me on Instagram</a>
+      <button class="btn ghost" id="retake" type="button">Retake the Leak Check</button>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="in">
+    <img src="data:image/png;base64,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" alt="EMDesigns">
+    <span><a href="https://emdesignsbb.com">emdesignsbb.com</a> &nbsp;·&nbsp; <a href="mailto:studio@emdesignsbb.com">studio@emdesignsbb.com</a></span>
+  </div>
+</footer>
+
+<script>
+/* ===== SETTINGS: edit these ===== */
+const CONFIG = {
+  // Paste your Google Apps Script web app URL here (see SETUP.md). Leave "" to test without saving leads.
+  sheetEndpoint: "https://script.google.com/macros/s/AKfycbxQREFvpql1jQbEFO6cenF5dwA2muhyjWvlsVbOL8P339p-K7qrXbpyA-TgRXqDOgaLHQ/exec",
+  contactEmail: "studio@emdesignsbb.com",
+  // Your Instagram handle without the @, e.g. "emdesignsbb". Leave "" to hide the Instagram button.
+  instagram: "emdesignsbb"
+};
+/* ================================= */
+
+const LEAKS = [
+  { name: "Invisible on Google",
+    why: "When people search for what you sell, they can't find you, or your listing looks incomplete. They pick the business that does show up.",
+    how: "A proper website and a fully set-up Google Business Profile (hours, photos, website link) put you where customers are already looking." },
+  { name: "Outdated first impression",
+    why: "Your brand doesn't look as good as your business actually is. People judge you in seconds, and an old logo or website makes them doubt you.",
+    how: "A brand refresh and a modern website make sure the first look builds trust instead of losing it." },
+  { name: "Ghost socials",
+    why: "When your last post was weeks ago, customers assume you're closed, slow or not serious, and they move on.",
+    how: "A consistent posting plan that shows what you sell. A managed social media package handles it for you every week." },
+  { name: "No reviews or proof",
+    why: "New customers can't see why they should trust you, so they choose the business with more reviews, even if yours is better.",
+    how: "A simple system to collect reviews, plus testimonial and before/after content that shows real results." },
+  { name: "Too hard to book or buy",
+    why: "Interested customers give up when they can't find prices, a menu or a way to book, or when messages go unanswered.",
+    how: "Clear prices or menus, one-tap booking and contact links, and fast replies turn interest into sales." }
+];
+
+const QUESTIONS = [
+  { leak: 0, text: "If someone Googles your business type and area, do you show up on page one?" },
+  { leak: 0, text: "Does your Google listing have current hours, photos and a website link?" },
+  { leak: 1, text: "Would you be proud to send a new customer to your website today?" },
+  { leak: 1, text: "Do your logo, socials and printed materials look like the same brand?" },
+  { leak: 2, text: "Have you posted on Instagram or Facebook in the last 7 days?" },
+  { leak: 2, text: "Does your content show what you sell, not just announcements?" },
+  { leak: 3, text: "Do you have 25+ Google reviews averaging 4.5 or higher?" },
+  { leak: 3, text: "Can a stranger see proof (testimonials, results, before/afters) within 10 seconds?" },
+  { leak: 4, text: "Can a customer find prices, a menu or booking in 2 taps?" },
+  { leak: 4, text: "Do you reply to every DM and enquiry within 24 hours?" }
+];
+
+const TIERS = [
+  { min: 8, name: "Sealed", note: "Your business is in great shape online.",
+    summary: "You're doing better than most. A couple of small fixes will help you catch the customers who still slip through." },
+  { min: 5, name: "Leaking", note: "You're losing customers you never see.",
+    summary: "The basics are there, but there are gaps where interested customers walk away. Fixing your biggest leak will make a noticeable difference." },
+  { min: 0, name: "Losing customers daily", note: "Customers are slipping away every day.",
+    summary: "The good news: customers are already looking for businesses like yours. Plugging these leaks is the fastest way to win them back." }
+];
+
+const $ = (id) => document.getElementById(id);
+let answers = new Array(QUESTIONS.length).fill(null);
+let i = 0;
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderQ() {
+  const q = QUESTIONS[i];
+  $("qcount").textContent = `Question ${i + 1} of ${QUESTIONS.length}`;
+  const pct = Math.round((i / QUESTIONS.length) * 100);
+  $("qpct").textContent = pct + "%";
+  $("qbar").style.width = pct + "%";
+  $("qtext").textContent = q.text;
+  document.querySelectorAll(".choice").forEach(b => b.classList.toggle("picked", String(answers[i]) === b.dataset.a));
+  $("back").hidden = i === 0;
+}
+
+function answer(val) {
+  answers[i] = val;
+  document.querySelectorAll(".choice").forEach(b => b.classList.toggle("picked", String(val) === b.dataset.a));
+  setTimeout(() => {
+    if (i < QUESTIONS.length - 1) { i++; renderQ(); }
+    else { show("s-details"); setTimeout(() => $("f-name").focus(), 350); }
+  }, 220);
+}
+
+function compute() {
+  const score = answers.reduce((a, b) => a + (b || 0), 0);
+  const perLeak = LEAKS.map((_, k) => QUESTIONS.reduce((a, q, n) => a + (q.leak === k ? (answers[n] || 0) : 0), 0));
+  let worst = 0;
+  perLeak.forEach((v, k) => { if (v < perLeak[worst]) worst = k; });
+  const tier = TIERS.find(t => score >= t.min);
+  return { score, perLeak, worst, tier };
+}
+
+function renderResults(name, business, r) {
+  const first = name.trim().split(/\s+/)[0];
+  $("t-results").textContent = `${first}, here's how ${business.trim()} scored.`;
+  $("r-score").innerHTML = `${r.score}<small>/10</small>`;
+  $("r-tier").innerHTML = "";
+  $("r-tier").append(document.createTextNode(r.tier.name));
+  const span = document.createElement("span"); span.textContent = r.tier.note; $("r-tier").append(span);
+  $("r-summary").textContent = r.tier.summary;
+
+  const box = $("r-leaks"); box.innerHTML = "";
+  LEAKS.forEach((l, k) => {
+    const v = r.perLeak[k];
+    const row = document.createElement("div"); row.className = "leak";
+    const label = v === 2 ? "Sealed" : v === 1 ? "Leaking" : "Big leak";
+    row.innerHTML = `<span class="name"></span><span class="status s${v}">${label}</span><span class="dots" aria-hidden="true"><i class="${v>0?"on":""}"></i><i class="${v>1?"on":""}"></i></span>`;
+    row.querySelector(".name").textContent = `${k + 1}. ${l.name}`;
+    row.setAttribute("aria-label", `${l.name}: ${label}, ${v} of 2`);
+    box.append(row);
+  });
+
+  const allSealed = r.score === 10;
+  const w = LEAKS[r.worst];
+  $("r-fix-title").textContent = allSealed ? "No leaks found" : w.name;
+  $("r-fix-why").textContent = allSealed ? "You scored a perfect 10. You're ahead of most businesses." : w.why;
+  $("r-fix-how").textContent = allSealed ? "Want to turn more of that attention into sales? Let's talk about what's next." : w.how;
+
+  const subject = `Leak Check results: ${business.trim()} scored ${r.score}/10`;
+  const body = `Hi Elijah,\n\nI just took the Customer Leak Check.\n\nBusiness: ${business.trim()}\nScore: ${r.score}/10 (${r.tier.name})\nBiggest leak: ${allSealed ? "None" : w.name}\n\nI'd like to book a free 15-minute call to talk about fixing it.\n\nThanks,\n${name.trim()}`;
+  $("cta-email").href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (CONFIG.instagram) { $("cta-ig").href = `https://ig.me/m/${CONFIG.instagram}`; $("cta-ig").hidden = false; }
+}
+
+async function saveLead(payload) {
+  if (!CONFIG.sheetEndpoint) return;
+  try {
+    await fetch(CONFIG.sheetEndpoint, { method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+  } catch (e) { /* never block the results on a network hiccup */ }
+}
+
+$("start").addEventListener("click", () => { i = 0; renderQ(); show("s-quiz"); });
+document.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => answer(Number(b.dataset.a))));
+$("back").addEventListener("click", () => { if (i > 0) { i--; renderQ(); } });
+$("back2").addEventListener("click", () => { i = QUESTIONS.length - 1; renderQ(); show("s-quiz"); });
+$("retake").addEventListener("click", () => { answers.fill(null); i = 0; renderQ(); show("s-quiz"); });
+document.addEventListener("keydown", (e) => {
+  if (!$("s-quiz").classList.contains("active")) return;
+  if (e.key === "y" || e.key === "Y") answer(1);
+  if (e.key === "n" || e.key === "N") answer(0);
+});
+
+["f-name","f-business","f-email"].forEach(id => $(id).addEventListener("input", () => { $(id).setAttribute("aria-invalid","false"); $("f-err").textContent = ""; }));
+
+$("details").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("f-name"), biz = $("f-business"), email = $("f-email");
+  [name, biz, email].forEach(f => f.setAttribute("aria-invalid", "false"));
+  let msg = "";
+  if (!name.value.trim()) { name.setAttribute("aria-invalid", "true"); msg = "Please enter your name."; }
+  else if (!biz.value.trim()) { biz.setAttribute("aria-invalid", "true"); msg = "Please enter your business name."; }
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { email.setAttribute("aria-invalid", "true"); msg = "Please enter a valid email address."; }
+  $("f-err").textContent = msg;
+  if (msg) { document.querySelector('[aria-invalid="true"]').focus(); return; }
+
+  const r = compute();
+  const btn = $("submit"); btn.disabled = true; btn.textContent = "Loading your results…";
+  await saveLead({
+    name: name.value.trim(), business: biz.value.trim(), email: email.value.trim(),
+    score: r.score, tier: r.tier.name, biggestLeak: r.score === 10 ? "None" : LEAKS[r.worst].name,
+    leakScores: LEAKS.map((l, k) => `${l.name}: ${r.perLeak[k]}/2`).join(" | "),
+    answers: answers.map((a, n) => `Q${n + 1}: ${a ? "Yes" : "No"}`).join(", "),
+    page: location.href
+  });
+  renderResults(name.value, biz.value, r);
+  btn.disabled = false; btn.textContent = "Show my results";
+  show("s-results");
+});
+</script>
+</body>
+</html>
